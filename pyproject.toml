@@ -18,6 +18,8 @@ dev = [
 
 [project.scripts]
 robinhood-agentic = "robinhood_agentic.cli:main"
+robinhood-screen = "robinhood_agentic.screen_cli:main"
+robinhood-screen-json = "robinhood_agentic.screen_from_json_cli:main"
 
 [build-system]
 requires = ["setuptools>=68.0"]

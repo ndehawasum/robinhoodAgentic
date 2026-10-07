@@ -10,3 +10,4 @@ dist/
 robinhood_agentic.pickle
 *.log
 .DS_Store
+trading-journal/
