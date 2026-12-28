@@ -11,3 +11,11 @@ robinhood_agentic.pickle
 *.log
 .DS_Store
 trading-journal/
+Setup-PlayBook/playbook_backtest/alpaca_*/
+Setup-PlayBook/playbook_backtest/reports*/
+Setup-PlayBook/playbook_backtest/data*/
+Setup-PlayBook/playbook_backtest/lists*/
+Setup-PlayBook/playbook_backtest_v1.1_old/alpaca_*/
+Setup-PlayBook/playbook_backtest_v1.1_old/reports*/
+research/data*/
+research/reports*/

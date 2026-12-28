@@ -1,0 +1,7 @@
+symbol,reason
+RSX,"VanEck Russia ETF (delisted 2022); scan-only so no asset record"
+XXXX,"leveraged index ETF; scan-only"
+FNGA,"MicroSectors FANG ETN; scan-only"
+ZVV,"fund-like: launched near $25 with tiny volume; scan-only"
+ZZK,"fund-like: trades in a $24.6-25.5 band for 2 months; scan-only"
+FLZH,"fund-like: median volume ~3k shares, price $0.10-305; scan-only"
