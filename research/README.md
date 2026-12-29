@@ -10,7 +10,7 @@ calendar says so.
 | Phase | Goal | Status |
 |---|---|---|
 | 0. Question | Target, universe, holdout, pass rules, written before results | **Approved 2026-12-28** ([PHASE0_SPEC.md](PHASE0_SPEC.md)) |
-| 1. Data | Inventory, cleaning, validation tests, quality report | **Stock data clean, all checks pass; options comparison and sign-off open** ([PHASE1_DATA_INVENTORY.md](PHASE1_DATA_INVENTORY.md)) |
+| 1. Data | Inventory, cleaning, validation tests, quality report | **Signed off 2026-12-28. Stock data clean; options checked; news blocked by survivorship gap** ([PHASE1_DATA_INVENTORY.md](PHASE1_DATA_INVENTORY.md)) |
 | 2. Factors | Features, correlations, factor analysis/PCA, stability over time | Not started |
 | 3. Models | Walk-forward prediction of the 10-day move vs baselines | Not started |
 | 4. Charts | Does adding chart-pattern features improve the Phase 3 model? | Not started |
@@ -25,6 +25,14 @@ calendar says so.
 - **Fit on the past only.** Scaling, PCA and models are fit on trailing windows and applied forward.
 - **Fix errors, keep the tails.** Bad prints and identity breaks get fixed. Big real moves stay.
 - **Success means expectancy after costs that beats a random baseline,** not win rate.
+
+## Parked ideas (not in Phases 2-3; revisit later)
+
+- **News / events.** Alpaca news history is survivor-biased (see PHASE1_DATA_INVENTORY.md section 5).
+  To revisit with an unbiased source, most likely SEC EDGAR filings (8-K items, Form 4).
+- **US economic calendar** (FOMC, CPI, jobs, PCE, GDP dates). Same value for every stock, so mainly
+  useful for each stock's sensitivity to event days, event-window controls, and options pricing in
+  Phase 5. Write the hypotheses down before testing; the sample is small (~30 FOMC, ~45 CPI in dev).
 
 ## Layout
 

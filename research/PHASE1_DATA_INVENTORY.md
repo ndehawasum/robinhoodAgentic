@@ -133,12 +133,41 @@ An independent review (a separate agent reading the code against the real data) 
 duplicate, spin-off, split-direction, reversal-day and CUSIP problems. All were fixed, and each
 fix has a test.
 
-## 5. Still open in Phase 1
+## 5. Options and news (done 2026-12-28)
 
-- **Straddle vs IV comparison** (Phase 0 spec): download Alpaca option bars (Feb 2024 onward) for
-  the universe, build the 10-day straddle "expected move", and compare it with model IV where both
-  legs traded near the close.
-- **News** isn't cleaned yet. Its loader must call `fr.holdout.drop_locked` (rows run to 2026-10-05).
+### Options: straddle vs IV ([reports/phase1_options.md](reports/phase1_options.md))
+
+- 139 weekly sample days, 2024-02-07 → 2026-09-30. Legs were chosen for 98.7% of universe stock-days.
+- A straddle expected move exists on **67%** of universe stock-days: 38% interpolated from both
+  strikes, plus 29% from a fallback that uses the one fully priced strike when the other is missing a
+  leg (`em_method = "single"`). Fallback rows have a median move 0.92× the interpolated rows. That's
+  partly a different mix of stocks, so Phase 2 keeps `em_method` as a column and checks results both
+  ways. The IV version needs every leg to trade in the last 30 minutes, which happens on only **8%**.
+  That's the main reason the straddle is the primary measure.
+- The IV and straddle values agree almost perfectly (ratio ≈ 1.00). That's expected, because the IV is
+  inverted from the same prices. It checks the code; it is not independent support for either measure.
+- **Limitation:** Alpaca won't list option contracts for underlyings it no longer carries (delisted
+  names), so options coverage leans toward survivors. Phase 2 must treat a missing expected move as
+  missing, not as "low", and Phase 5 may need OCC symbols built by hand for delisted names.
+
+### News ([reports/phase1_news.md](reports/phase1_news.md))
+
+- 1.18M headlines matched to an entity. `known_session` is the first close at or after publish time,
+  so a feature at the close of T uses only headlines with `known_session <= T`. About 10% of headlines
+  are recaps ("shares jump…").
+- **Alpaca's news API now only serves news from about 2026-04-29 onward.** Earlier dates return
+  nothing. So two gaps can't be filled from Alpaca:
+  - 2026-01-12 → 2026-02-22: no headlines for any stock (6 weeks).
+  - Stocks that later stopped trading: news in **5%** of their stock-months vs **92%** for survivors.
+    They were never downloaded while the history was available.
+- **Consequence:** any news-based feature (count, presence, recap share) would effectively tell a
+  model which stocks survive. News is **not usable** in Phase 2–3 until this is fixed, either with
+  another source or by restricting it to a documented sensitivity check. Price and volume features
+  are unaffected.
+
+### Still open
+
+- Decide what to do about news (see above).
 - **Target builder** for Phase 2/3 must call `holdout.assert_unlocked` on the target **end** date
   (T+10), not only on T.
-- **Your sign-off** on this report (exit check 8).
+- ~~Your sign-off on this report (exit check 8).~~ **Signed off by the user on 2026-12-28.**
