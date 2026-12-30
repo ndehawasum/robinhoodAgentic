@@ -41,9 +41,9 @@ Rebuilt each month using only data from before that month:
 - **Top 1,000 by 20-day average dollar volume** (approved 2026-12-28). These names almost all have liquid options, and the
   survivorship and data problems found in Phase 1 are worst in small caps.
 - Stocks that delisted later **must be included** while they were trading (see Phase 1, issue 1).
-- From 2024, a stock must also have listed options.
+- ~~From 2024, a stock must also have listed options.~~ Dropped 2026-12-29 (see change log).
 
-**Sub-study:** the S1 news-and-gap names, your only lead so far, get reported separately in every
+**Sub-study (suspended 2026-12-29, see change log):** the S1 news-and-gap names, your only lead so far, get reported separately in every
 phase.
 
 ## 3. Time periods
@@ -96,4 +96,10 @@ out-of-sample data.
 
 ## Change log
 
-_(empty: frozen on approval)_
+- **2026-12-29, approved by the user.** §2 rule "From 2024, a stock must also have listed options" is
+  **dropped**. Phase 1 found Alpaca lists no option contracts for underlyings it no longer carries,
+  so the rule would remove mainly stocks that later delisted and bring back survivorship bias. Nearly
+  every top-1,000 stock has options anyway. No results had been run on it.
+- **2026-12-29, approved by the user.** §2 sub-study "S1 news-and-gap names reported separately in
+  every phase" is **suspended** while news is parked (Alpaca news history is survivor-biased; see
+  PHASE1_DATA_INVENTORY.md section 5). It resumes if news returns through an unbiased source.

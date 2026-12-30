@@ -11,7 +11,7 @@ calendar says so.
 |---|---|---|
 | 0. Question | Target, universe, holdout, pass rules, written before results | **Approved 2026-12-28** ([PHASE0_SPEC.md](PHASE0_SPEC.md)) |
 | 1. Data | Inventory, cleaning, validation tests, quality report | **Signed off 2026-12-28. Stock data clean; options checked; news blocked by survivorship gap** ([PHASE1_DATA_INVENTORY.md](PHASE1_DATA_INVENTORY.md)) |
-| 2. Factors | Features, correlations, factor analysis/PCA, stability over time | Not started |
+| 2. Factors | Features, correlations, factor analysis/PCA, stability over time | **Plan approved 2026-12-29; features and target built** ([PHASE2_PLAN.md](PHASE2_PLAN.md)) |
 | 3. Models | Walk-forward prediction of the 10-day move vs baselines | Not started |
 | 4. Charts | Does adding chart-pattern features improve the Phase 3 model? | Not started |
 | 5. Trading | Stock and debit-spread backtest, then paper trading, then the holdout | Not started |
