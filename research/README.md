@@ -12,7 +12,7 @@ calendar says so.
 | 0. Question | Target, universe, holdout, pass rules, written before results | **Approved 2026-12-28** ([PHASE0_SPEC.md](PHASE0_SPEC.md)) |
 | 1. Data | Inventory, cleaning, validation tests, quality report | **Signed off 2026-12-28. Stock data clean; options checked; news blocked by survivorship gap** ([PHASE1_DATA_INVENTORY.md](PHASE1_DATA_INVENTORY.md)) |
 | 2. Factors | Features, correlations, factor analysis/PCA, stability over time | **Signed off 2026-12-30. All exit checks pass; Phase 3 drops `ivol_60`** ([reports/phase2_factors.md](reports/phase2_factors.md)) ([PHASE2_PLAN.md](PHASE2_PLAN.md)) |
-| 3. Models | Walk-forward prediction of the 10-day move vs baselines | Not started |
+| 3. Models | Walk-forward prediction of the 10-day move vs baselines | **Signed off 2026-12-31. Run 2026-12-30: no model passes** ([reports/phase3_models.md](reports/phase3_models.md)); signed off 2026-12-31 ([PHASE3_PLAN.md](PHASE3_PLAN.md)). Phase 3b run 2026-12-31: no trading signal; 2 structural findings ([reports/phase3b_explore.md](reports/phase3b_explore.md)); signed off 2026-12-31 ([PHASE3B_PLAN.md](PHASE3B_PLAN.md)). Phase 3c run 2026-12-31: no signal, nothing survives BH ([reports/phase3c_events.md](reports/phase3c_events.md)); signed off 2026-12-31 ([PHASE3C_PLAN.md](PHASE3C_PLAN.md)) |
 | 4. Charts | Does adding chart-pattern features improve the Phase 3 model? | Not started |
 | 5. Trading | Stock and debit-spread backtest, then paper trading, then the holdout | Not started |
 
@@ -29,10 +29,10 @@ calendar says so.
 ## Parked ideas (not in Phases 2-3; revisit later)
 
 - **News / events.** Alpaca news history is survivor-biased (see PHASE1_DATA_INVENTORY.md section 5).
-  To revisit with an unbiased source, most likely SEC EDGAR filings (8-K items, Form 4).
-- **US economic calendar** (FOMC, CPI, jobs, PCE, GDP dates). Same value for every stock, so mainly
-  useful for each stock's sensitivity to event days, event-window controls, and options pricing in
-  Phase 5. Write the hypotheses down before testing; the sample is small (~30 FOMC, ~45 CPI in dev).
+  Earnings releases from SEC EDGAR (8-K item 2.02) were tested in Phase 3c instead; other 8-K items
+  and Form 4 insider filings remain untested.
+- **US economic calendar:** tested in Phase 3c (FOMC, CPI, jobs; no effect found). PCE and GDP dates
+  were not collected.
 
 ## Layout
 
@@ -43,4 +43,13 @@ research/
   experiments_log.csv       one row per test run, kept forever
   fr/                       research code (fr = factor research)
   tests/                    pytest checks (python -m pytest research/tests -q)
+  scheduler/                launchd installer for the daily quote collector (fr/quotes.py)
 ```
+
+## Daily quote collector
+
+Installed 2026-12-31, first collecting run 2027-01-04 10:15: weekdays at 10:15 and 15:45 New York time, it saves bid/ask for the
+universe and its 10–30-day options to `data/quotes/` (Alpaca free feeds: IEX stocks, delayed
+indicative options). It reads quotes only. The Mac must be awake at those times; missed runs are
+skipped, not run late. Log: `data/quotes/collector.log`. Install or remove with
+`./scheduler/install_collector.sh [remove]`.
