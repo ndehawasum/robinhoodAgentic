@@ -1,6 +1,6 @@
 # Phase 2: Features, correlations, factor analysis
 
-**Status: APPROVED by the user 2026-12-29** (section 5 decided the same day). Like Phase 0, this is written before any results.
+**Status: APPROVED by the user 2026-12-29** (section 5 decided the same day). **Signed off by the user 2026-12-30.** Like Phase 0, this is written before any results.
 Features are fixed here. Adding one later gets a dated note at the bottom.
 
 **Goal:** build a clean, leak-free set of price and volume features and the 10-day target. Then
@@ -96,4 +96,15 @@ so it is kept **out of the main PCA** and studied only on the 2024+ subsample, s
 
 ## Change log
 
-_(empty: frozen on approval)_
+- **2026-12-29, method correction (no feature or check changed).** Section 3.3 said the shuffle null
+  "keeps fat tails, which MP doesn't". On the real data, the plain shuffle threshold matches the plain
+  MP edge to within 1%, so tails barely matter. The first run also compared a market-adjusted MP edge
+  with an unadjusted shuffle null, giving 11 factors for the wrong reason. Added a **residual shuffle
+  null** (remove the factors above the plain null, then shuffle the rest), tested on simulated data,
+  and report all three counts. First-run numbers are kept in `data/phase2/pca_counts_v1_unscaled_null.parquet`.
+- **Trial counting:** rows in `experiments_log.csv` with `passed = n/a` are descriptive, not
+  predictive trials, and are excluded from the Phase 3 deflated-Sharpe trial count.
+- **2026-12-30, decision for Phase 3 (approved by the user).** Drop `ivol_60` and keep `vol_60`. They
+  correlate 0.97, and `vol_60` tracks the straddle move (ρ 0.856 vs 0.827) and F2 loadings (0.59 vs
+  0.48) more closely. Decided on redundancy, without the target, so it is not a trial. `ivol_60` stays
+  in `features_daily.parquet` so Phase 2 reproduces; Phase 3 uses 14 features.

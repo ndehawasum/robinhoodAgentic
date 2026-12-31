@@ -4,7 +4,8 @@ Features use only data up to the close of T, and never `ret_valid` / `move_label
 Each entity is laid on a full session grid between its first and last bar, so windows count
 sessions, not rows, and a missing session is a gap rather than being skipped over.
 
-    python -m fr.features      # writes data/features_daily.parquet (universe stock-days only)
+    python -m fr.features        # writes data/features_daily.parquet (universe stock-days only)
+    python -m fr.features check  # exit check 2: truncation test on real data
 """
 from __future__ import annotations
 
@@ -186,5 +187,34 @@ def main():
           f"{out['date'].min()} → {out['date'].max()}")
 
 
+
+
+def truncation_check(n_ent: int = 20, n_dates: int = 20, seed: int = 1) -> dict:
+    """Exit check 2: features on the real panel cut at T equal the full-panel features at T."""
+    from fr.clean import calendar
+    cal = calendar()
+    panel = pd.read_parquet(os.path.join(fetch.OUT, "panel_daily.parquet"))
+    u = pd.read_parquet(os.path.join(fetch.OUT, "universe_monthly.parquet"), columns=["entity_id"])
+    rng = np.random.default_rng(seed)
+    p = panel[panel["entity_id"].isin(rng.choice(u["entity_id"].unique(), n_ent, replace=False))]
+    spy = spy_returns(cal)
+    full = compute(p, spy).set_index(["entity_id", "session"])
+    worst, nan_mismatch, rows = 0.0, 0, 0
+    for t in rng.choice(np.arange(300, len(cal)), n_dates, replace=False):
+        a = full.xs(t, level="session")
+        b = compute(p[p["session"] <= t], spy).set_index(["entity_id", "session"]).xs(t, level="session").reindex(a.index)
+        nan_mismatch += int((a.isna() != b.isna()).to_numpy().sum())
+        # relative: running sums of dollar volume (~1e11) leave float rounding of ~1e-9 in absolute terms
+        d = np.nanmax(np.abs((a - b).to_numpy()) / (np.abs(a.to_numpy()) + 1e-6)) if a.notna().any().any() else 0.0
+        worst, rows = max(worst, float(d)), rows + len(a)
+    out = {"entities": n_ent, "dates": n_dates, "rows_compared": rows, "max_rel_diff": worst,
+           "nan_mismatches": nan_mismatch, "passed": bool(worst < 1e-6 and nan_mismatch == 0)}
+    import json
+    os.makedirs(os.path.join(fetch.OUT, "phase2"), exist_ok=True)
+    json.dump(out, open(os.path.join(fetch.OUT, "phase2", "truncation.json"), "w"), indent=1)
+    return out
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    print(truncation_check()) if sys.argv[1:] == ["check"] else main()
